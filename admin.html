@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel do site | Selmir_CS</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <form id="login" class="login" hidden>
+    <img src="assets/logo.png" alt="">
+    <h1>Painel do site</h1>
+    <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
+    <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
+    <button class="btn primario">Entrar</button>
+    <p class="erro" id="erroLogin" role="alert"></p>
+  </form>
+
+  <div id="painel" hidden>
+    <header class="topo">
+      <strong>Painel do site</strong>
+      <span id="estado" role="status"></span>
+      <div class="acoes">
+        <button class="btn" id="previa" type="button">👁 Ver como vai ficar</button>
+        <button class="btn primario" id="salvar" type="button">✔ Salvar e publicar</button>
+      </div>
+    </header>
+    <p class="teste" id="avisoTeste" hidden>Modo teste: o banco ainda não foi ligado. O que você salvar fica só neste navegador.</p>
+    <div class="corpo">
+      <nav id="abas" aria-label="Partes do site"></nav>
+      <main id="conteudo"></main>
+    </div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/banco-config.js"></script>
+  <script src="js/banco.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

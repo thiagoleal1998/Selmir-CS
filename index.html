@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selmir_CS | Impressão 3D, Biscuit e Decorações</title>
+  <meta name="description" content="Selmir_CS: impressão 3D sob medida, biscuit artesanal e decorações personalizadas. Peça seu orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0b0f17">
+  <meta property="og:title" content="Selmir_CS | Impressão 3D, Biscuit e Decorações">
+  <meta property="og:description" content="Peças 3D, biscuit artesanal e decorações feitos sob medida. Orçamento pelo WhatsApp.">
+  <meta property="og:image" content="assets/logo.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Selmir_CS","description":"Impressão 3D, biscuit e decorações personalizadas","image":"assets/logo.png"}
+  </script>
+</head>
+<body class="carregando">
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#inicio" aria-label="Selmir_CS - início">
+      <img data-logo src="assets/logo.png" alt="" width="40" height="40">
+      <span data-t="marca"></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav id="menu" class="menu">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#produtos">Produtos</a>
+      <a href="#materiais">Materiais</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#faq">FAQ</a>
+      <a href="#orcamento" class="btn btn-sm">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <section class="hero" id="inicio">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow" data-t="heroEtiqueta"></p>
+        <h1 id="heroTitulo"></h1>
+        <p class="lead" data-t="heroTexto"></p>
+        <div class="cta">
+          <a class="btn" href="#orcamento" data-t="botaoPrincipal"></a>
+          <a class="btn btn-ghost" href="#como-funciona" data-t="botaoSecundario"></a>
+        </div>
+        <ul class="perks" id="vantagens"></ul>
+      </div>
+      <div class="hero-art">
+        <img id="fotoCapa" alt="" width="440" height="440">
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="como-funciona" data-secao="passos">
+    <div class="container">
+      <h2>Como funciona</h2>
+      <p class="sub">Simples e sem burocracia, do primeiro contato à entrega.</p>
+      <ol class="steps" id="steps"></ol>
+    </div>
+  </section>
+
+  <section class="section alt" id="produtos" data-secao="produtos">
+    <div class="container">
+      <h2>Produtos e serviços</h2>
+      <p class="sub">Uma amostra do que fazemos. Não achou o que procura? Chame no WhatsApp.</p>
+      <div class="filters" id="filtrosProdutos" role="tablist" aria-label="Filtrar produtos"></div>
+      <div class="grid" id="produtos-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="materiais" data-secao="materiais">
+    <div class="container">
+      <h2>Materiais</h2>
+      <p class="sub">Escolhemos o material certo para cada uso.</p>
+      <div class="grid grid-sm" id="materiais-grid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="portfolio" data-secao="portfolio">
+    <div class="container">
+      <h2>Portfólio</h2>
+      <p class="sub">Alguns trabalhos feitos. (Fotos de exemplo, substitua pelas reais.)</p>
+      <div class="filters" id="filtrosPortfolio" role="tablist" aria-label="Filtrar portfólio"></div>
+      <div class="grid grid-sm" id="portfolio-grid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="depoimentos" data-secao="depoimentos">
+    <div class="container">
+      <h2>O que dizem os clientes</h2>
+      <div class="grid" id="depoimentos-grid"></div>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq" data-secao="faq">
+    <div class="container narrow">
+      <h2>Perguntas frequentes</h2>
+      <div id="faq-list"></div>
+    </div>
+  </section>
+
+  <section class="section" id="orcamento" data-secao="orcamento">
+    <div class="container narrow">
+      <h2>Peça seu orçamento</h2>
+      <p class="sub">Preencha e vamos abrir o WhatsApp com sua mensagem pronta.</p>
+      <form id="formOrcamento" class="form" novalidate>
+        <label>Seu nome
+          <input name="nome" required autocomplete="name" placeholder="Como podemos te chamar?">
+        </label>
+        <div class="row">
+          <label>Tipo de produto
+            <select name="tipo" id="tipos"></select>
+          </label>
+          <label>Quantidade
+            <input name="qtd" type="number" min="1" value="1">
+          </label>
+        </div>
+        <label>Material / cor (opcional)
+          <input name="material" placeholder="Ex.: PLA azul">
+        </label>
+        <label>Descreva sua ideia
+          <textarea name="desc" rows="4" required placeholder="Tamanho, tema, prazo desejado, link de referência..."></textarea>
+        </label>
+        <p class="hint">Dica: após abrir o WhatsApp, anexe fotos ou arquivos (STL/3MF) na conversa.</p>
+        <button class="btn" type="submit">Enviar pelo WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-grid">
+    <div>
+      <div class="brand"><img data-logo src="assets/logo.png" alt="" width="36" height="36"><span data-t="marca"></span></div>
+      <p data-t="slogan"></p>
+    </div>
+    <div>
+      <h3>Contato</h3>
+      <ul id="footContato"></ul>
+    </div>
+    <div>
+      <h3>Navegue</h3>
+      <ul>
+        <li><a href="#produtos">Produtos</a></li>
+        <li><a href="#portfolio">Portfólio</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© <span id="ano"></span> <span data-t="marca"></span>. Todos os direitos reservados.</p>
+</footer>
+
+<a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11 19.8L3 29l6.4-2A13 13 0 1 0 16 3Zm0 23.7a10.7 10.7 0 0 1-5.5-1.5l-.4-.2-3.8 1.2 1.2-3.7-.3-.4A10.7 10.7 0 1 1 16 26.700Zm6-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.200-.8 1-1 1.200-.4.2-.7 0a8.700 8.700 0 0 1-4.300-3.800c-.3-.6.300-.5.900-1.700.1-.2 0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6a1.200 1.200 0 0 0-.9.400 3.700 3.700 0 0 0-1.100 2.700 6.400 6.400 0 0 0 1.300 3.400 14.600 14.600 0 0 0 5.600 4.900c2.100.9 2.900 1 3.900.8a3.300 3.300 0 0 0 2.200-1.600 2.700 2.700 0 0 0 .2-1.600c-.1-.1-.3-.2-.6-.4Z"/></svg>
+</a>
+
+<script src="js/config.js"></script>
+<script src="js/banco-config.js"></script>
+<script src="js/banco.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

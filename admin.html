@@ -4,35 +4,76 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="light dark">
   <title>Painel do site | Selmir_CS</title>
   <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-  <form id="login" class="login" hidden>
-    <img src="assets/logo.png" alt="">
-    <h1>Painel do site</h1>
-    <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
-    <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
-    <button class="btn primario">Entrar</button>
-    <p class="erro" id="erroLogin" role="alert"></p>
-  </form>
+  <div class="entrada" id="entrada" hidden>
+    <div class="entrada-marca">
+      <img src="assets/logo.png" alt="">
+      <h2>Seu site, do seu jeito.</h2>
+      <p>Mude textos, fotos e produtos em poucos cliques.</p>
+    </div>
+    <form id="login" class="entrada-form">
+      <h1>Entrar no painel</h1>
+      <label class="campo">E-mail
+        <input type="email" name="email" required autocomplete="username" placeholder="seu@email.com">
+      </label>
+      <label class="campo">Senha
+        <span class="senha">
+          <input type="password" name="senha" required autocomplete="current-password" placeholder="Sua senha">
+          <button type="button" class="ver-senha" id="verSenha" aria-label="Mostrar senha">Mostrar</button>
+        </span>
+      </label>
+      <button class="btn primario grande" id="btnEntrar">Entrar</button>
+      <p class="erro" id="erroLogin" role="alert"></p>
+    </form>
+  </div>
 
-  <div id="painel" hidden>
-    <header class="topo">
-      <strong>Painel do site</strong>
-      <span id="estado" role="status"></span>
-      <div class="acoes">
-        <button class="btn" id="previa" type="button">👁 Ver como vai ficar</button>
-        <button class="btn primario" id="salvar" type="button">✔ Salvar e publicar</button>
+  <div id="app" hidden>
+    <aside class="lateral" id="lateral">
+      <div class="lateral-marca"><img src="assets/logo.png" alt=""><div><strong id="nomeMarca">selmir_cs</strong><small>Painel do site</small></div></div>
+      <nav id="menu" aria-label="Partes do site"></nav>
+      <button class="lateral-sair" id="sair" type="button"></button>
+    </aside>
+    <div class="fundo-menu" id="fundoMenu"></div>
+
+    <div class="principal">
+      <header class="barra">
+        <button class="btn icone-btn so-celular" id="abrirMenu" type="button" aria-label="Abrir menu"></button>
+        <h1 id="titulo"></h1>
+        <span class="pilula" id="estado" role="status"></span>
+        <div class="acoes">
+          <a class="btn" id="verSite" href="index.html" target="_blank" rel="noopener"></a>
+          <button class="btn so-largo" id="alternarPrevia" type="button"></button>
+          <button class="btn primario" id="salvar" type="button"></button>
+        </div>
+      </header>
+      <p class="faixa-teste" id="avisoTeste" hidden>Modo teste: o banco ainda não foi ligado. O que você salvar fica só neste navegador.</p>
+
+      <div class="area" id="area">
+        <main id="conteudo"></main>
+        <aside class="previa" id="previa" hidden aria-label="Prévia do site">
+          <div class="previa-topo"><span>Prévia no celular</span><small>Atualiza enquanto você edita</small></div>
+          <div class="celular"><iframe id="quadro" title="Prévia do site"></iframe></div>
+        </aside>
       </div>
-    </header>
-    <p class="teste" id="avisoTeste" hidden>Modo teste: o banco ainda não foi ligado. O que você salvar fica só neste navegador.</p>
-    <div class="corpo">
-      <nav id="abas" aria-label="Partes do site"></nav>
-      <main id="conteudo"></main>
+    </div>
+
+    <div class="barra-baixo" id="barraBaixo" hidden>
+      <span>Você tem alterações não publicadas</span>
+      <button class="btn primario" id="salvar2" type="button"></button>
     </div>
   </div>
+
+  <dialog id="modal"></dialog>
+  <dialog id="confirmar" class="pequeno"></dialog>
+  <div class="avisos" id="avisos" aria-live="polite"></div>
 
   <script src="js/config.js"></script>
   <script src="js/banco-config.js"></script>
